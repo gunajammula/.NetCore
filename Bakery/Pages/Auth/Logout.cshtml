@@ -1,0 +1,17 @@
+﻿@page
+@model Bakery.Pages.Auth.LogoutModel
+@{
+    ViewData["Title"] = "Logout";
+}
+@if(User.Identity != null && User.Identity.IsAuthenticated)
+{
+    <h1>Logout</h1>
+    <form method="post">
+        <button type="submit" class="btn btn-primary">Logout</button>
+    </form>
+}
+else
+{
+    <h3>You are already logged out.</h3>
+}
+

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Bakery/Bakery.csproj" />
+  <Project Path="BakeryTest/BakeryTest.csproj" Id="277aa4af-480e-41ef-9cd0-62f27dd5eafe" />
+</Solution>

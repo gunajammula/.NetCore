@@ -1,0 +1,81 @@
+﻿@page
+@using Bakery.Models
+@model Bakery.Pages.AdminModel
+@{
+    ViewData["Title"] = "Admin Page";   
+}
+<h1> Admin Page </h1>
+
+<h1 class="bg-info text-white">Create User</h1>
+ 
+<div asp-validation-summary="All" class="text-danger"></div>
+
+<form method="post" asp-page-handler="Create">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="form-group">
+        <label asp-for="user.Name"></label>
+        <input asp-for="user.Name" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="user.Email"></label>
+        <input asp-for="user.Email" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="user.Password"></label>
+        <input asp-for="user.Password" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-primary">Create</button>
+</form>
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+<h1 class="bg-info text-white">All Users</h1>
+<a asp-page-handler="Users" class="btn btn-secondary">Get all Users</a>
+
+<table class="table table-sm table-bordered">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+    </tr>
+    @foreach (AppUser user in Model.Users)
+    {
+        <tr>
+            <td>@user.Id</td>
+            <td>@user.UserName</td>
+            <td>@user.Email</td>
+            <td>
+                <a class="btn btn-sm btn-primary" asp-action="Update" asp-route-id="@user.Id">
+                    Update
+                </a>
+            </td>
+            <td>
+                <form asp-action="Delete" method="post">
+                    <input type="hidden" name="id" value="@user.Id" />
+                    <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+    }
+</table>
+
+
+<form method="post" asp-page-handler="Update">
+    <div class="form-group">
+        <label asp-for="user.Id"></label>
+        <input asp-for="user.Id" class="form-control" disabled />
+    </div>
+    <div class="form-group">
+        <label asp-for="user.Email"></label>
+        <input asp-for="user.Email" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label for="user.password">Password</label>
+        <input name="user.password" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-primary">Save</button>
+</form>
